@@ -1,67 +1,26 @@
-# PCIU DocTrack — Student Document Management Portal
+# UniDocs
 
-A full-stack web application for **Port City International University** where students can submit academic documents online and admins can review, approve, or reject them with email notifications.
+Section-wise assignment system for **Port City International University (PCIU)**.
 
----
+A teacher shares a link, students upload their work, the teacher accepts and marks it, and each step is confirmed by email.
 
 ## Features
 
-- Student registration, login & document upload
-- Admin dashboard to approve / reject submissions
-- Real-time status tracking (Pending → Approved / Rejected)
-- Automatic email notification on status change
-- Course-wise filtering & submission link generator
-- JWT authentication with encrypted passwords
+- Sections with a join code, so students add themselves to the right class
+- Assignment links with a deadline and marking criteria
+- Upload of PDF, Word, JPG and PNG files, with every version kept
+- Accept, or return with a reason so the student can submit again
+- Marks and comments on the same page as the file, with totals added up
+- Email at each step, and a reminder the day before a deadline
+- Late work labelled, and a mark sheet in Excel
+- Teacher accounts are made by the department only
 
----
+## Built with
 
-## Tech Stack
+Node.js, Express, MySQL or MariaDB, and plain HTML, CSS and JavaScript.
 
-| Layer | Technology |
-|-------|-----------|
-| Frontend | HTML, CSS, Vanilla JavaScript |
-| Backend | Node.js + Express.js |
-| Database | MySQL |
-| Auth | JWT + bcryptjs |
-| File Upload | Multer |
-| Email | Nodemailer (Gmail) |
+## Run it
 
----
+The code is in [`unidocs-new`](unidocs-new). Setup steps, in Bangla, are in [its README](unidocs-new/README.md).
 
-## Quick Setup
-
-```bash
-# 1. Install dependencies
-cd backend
-npm install
-
-# 2. Create .env file
-DB_HOST=localhost
-DB_USER=root
-DB_PASS=your_password
-DB_NAME=pciu_portal
-JWT_SECRET=your_secret
-EMAIL_USER=your@gmail.com
-EMAIL_PASS=your_app_password
-PORT=5000
-
-# 3. Create MySQL database
-CREATE DATABASE pciu_portal;
-
-# 4. Start server
-node server.js
-```
-
-Then open `frontend/pages/index.html` in your browser.
-
----
-
-## Pages
-
-- `index.html` — Landing page
-- `student.html` — Student login & document dashboard
-- `admin.html` — Admin panel with review tools
-
----
-
-> Built for PCIU · Academic Year 2025–26
+Designed and developed by **Manik Mia**.
