@@ -21,6 +21,8 @@ ${state.user ? '' : html`<section class="last"><div class="wrap rise"><h2>Got a 
 <div class="flip">${book}</div>
 <footer class="end"><div class="wrap">${brand}<nav aria-label="Footer"><a href="/login">Log in</a><a href="/join">Create account</a><a href="https://www.portcity.edu.bd" target="_blank" rel="noopener">PCIU website</a></nav><p>© ${new Date().getFullYear()} UniDocs, Port City International University</p><p class="by">Designed and developed by <strong>Manik Mia</strong></p></div></footer></div>`);
 
+  const photo = $('.photo'); const gone = () => photo.remove(); // the page also works without the campus photo
+  if (photo.complete && !photo.naturalWidth) gone(); else photo.onerror = gone;
   const scene = $('.scene'); const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let step = still ? 4 : 1; let paused = still;
   const draw = () => { scene.dataset.step = step; $$('[data-go]').forEach((b, i) => b.setAttribute('aria-pressed', i + 1 === step)); };
